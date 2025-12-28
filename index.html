@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новіков Владислав Академі™ — Знання це воздухан</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .header-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ffd700;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .slogan {
+            font-size: 1.5em;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px;
+            background: linear-gradient(45deg, #1565c0 0%, #0d47a1 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: 1.1em;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(13, 71, 161, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #0288d1 0%, #0097a7 100%);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .faculty-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faculty-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .subjects {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .subjects li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .subjects li:last-child {
+            border-bottom: none;
+        }
+
+        .teacher-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .teacher-card:hover {
+            background: rgba(255, 215, 0, 0.15);
+            transform: translateX(10px);
+        }
+
+        .teacher-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffd700;
+            flex-shrink: 0;
+        }
+
+        .teacher-info {
+            flex: 1;
+        }
+
+        .teacher-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .teacher-title {
+            font-style: italic;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .quote {
+            font-style: italic;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid #ffd700;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .generator-output {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            min-height: 150px;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .requirements {
+            list-style: none;
+        }
+
+        .requirements li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            border-left: 5px solid #ffd700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin: 0 5px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .slogan {
+                font-size: 1.2em;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .teacher-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .teacher-photo {
+                margin: 0 auto;
+            }
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Новіков Владислав Академі™</h1>
+            <img src="photo-2.jpg" alt="Новіков Владислав" class="header-photo">
+            <p class="slogan">«Знання — тимчасові. Воздухан — вічний.»</p>
+            <button class="btn" onclick="alert('Завантаження розуму... Помилка: файл не знайдено')">Стати розумнішим</button>
+            <button class="btn btn-secondary" onclick="alert('Отже, ти на правильному шляху')">Я не зрозумів</button>
+        </header>
+
+        <section class="section">
+            <h2>Про академію</h2>
+            <p style="font-size: 1.3em; text-align: center; line-height: 2;">
+                Ми не навчаємо знанням. Ми навчаємо <strong>інтонації</strong>. Якщо ти говориш упевнено — ти вже правий.
+            </p>
+            <p style="margin-top: 20px; text-align: center; opacity: 0.9;">
+                У нашій академії ти навчишся говорити багато, не кажучи нічого. Це мистецтво. Це філософія. Це воздухан.
+            </p>
+            <p style="margin-top: 15px; text-align: center; font-style: italic;">
+                Пам'ятай: конкретика — це слабкість. Абстракція — це сила.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Факультети</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <h3>Факультет базового воздухана</h3>
+                    <p>Тут ти навчишся основам: як відповісти на питання, не відповівши на нього.</p>
+                    <ul class="subjects">
+                        <li><span class="emoji">📚</span> Вступ до невизначеності</li>
+                        <li><span class="emoji">🎭</span> Мистецтво впевненої паузи</li>
+                        <li><span class="emoji">💬</span> Синоніми без змісту</li>
+                        <li><span class="emoji">🌫️</span> Туман у діалозі: практикум</li>
+                    </ul>
+                </div>
+
+                <div class="faculty-card">
+                    <h3>Факультет ускладнення очевидного</h3>
+                    <p>Навчись перетворювати просте в неймовірно складне. Це талант.</p>
+                    <ul class="subjects">
+                        <li><span class="emoji">🧠</span> Філософія буденності</li>
+                        <li><span class="emoji">📊</span> Псевдонаукова термінологія</li>
+                        <li><span class="emoji">🔬</span> Ускладнення простого: майстер-клас</li>
+                        <li><span class="emoji">🎓</span> Диплом з очевидних речей</li>
+                    </ul>
+                </div>
+
+                <div class="faculty-card">
+                    <h3>Факультет словесного домінування</h3>
+                    <p>Говори більше, говори голосніше, говори впевненіше. Зміст необов'язковий.</p>
+                    <ul class="subjects">
+                        <li><span class="emoji">🎤</span> Риторика без аргументів</li>
+                        <li><span class="emoji">⚡</span> Енергія голосу vs логіка</li>
+                        <li><span class="emoji">🏆</span> Перемога в дискусії: техніки</li>
+                        <li><span class="emoji">🎯</span> Як не відповісти на питання красиво</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="teachers">
+            <h2>Викладацький склад</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px; opacity: 0.9;">
+                Наш унікальний колектив складається з найкращих фахівців у сфері воздухана
+            </p>
+
+            <div class="teacher-card" onmouseenter="changeAllNames()" onmouseleave="restoreNames()">
+                <img src="photo-3.jpg" alt="Викладач" class="teacher-photo">
+                <div class="teacher-info">
+                    <div class="teacher-name" data-original="Новіков Владислав">Новіков Владислав</div>
+                    <div class="teacher-title">Ректор, Засновник, Головний воздухан-стратег</div>
+                    <p><strong>Предмети:</strong> Вступ до всього, Основи нічого, Філософія невизначеності</p>
+                    <div class="quote">
+                        "Якщо ти щось розумієш до кінця — ти розумієш недостатньо глибоко"
+                    </div>
+                </div>
+            </div>
+
+            <div class="teacher-card" onmouseenter="changeAllNames()" onmouseleave="restoreNames()">
+                <img src="photo-4.jpg" alt="Викладач" class="teacher-photo">
+                <div class="teacher-info">
+                    <div class="teacher-name" data-original="Новіков Владислав">Новіков Владислав</div>
+                    <div class="teacher-title">Професор словесного домінування</div>
+                    <p><strong>Предмети:</strong> Риторика без змісту, Мистецтво переконання, Голос як зброя</p>
+                    <div class="quote">
+                        "Не важливо, що ти кажеш. Важливо, як ти це не кажеш"
+                    </div>
+                </div>
+            </div>
+
+            <div class="teacher-card" onmouseenter="changeAllNames()" onmouseleave="restoreNames()">
+                <img src="photo-5.jpg" alt="Викладач" class="teacher-photo">
+                <div class="teacher-info">
+                    <div class="teacher-name" data-original="Новіков Владислав">Новіков Владислав</div>
+                    <div class="teacher-title">Доцент ускладнення очевидного</div>
+                    <p><strong>Предмети:</strong> Псевдонаукова термінологія, Ускладнення простого, Синтаксис хаосу</p>
+                    <div class="quote">
+                        "Просто — значить примітивно. Заплутано — значить професійно"
+                    </div>
+                </div>
+            </div>
+
+            <div class="teacher-card" onmouseenter="changeAllNames()" onmouseleave="restoreNames()">
+                <img src="photo-6.jpg" alt="Викладач" class="teacher-photo">
+                <div class="teacher-info">
+                    <div class="teacher-name" data-original="Новіков Владислав">Новіков Владислав</div>
+                    <div class="teacher-title">Доктор невизначених наук</div>
+                    <p><strong>Предмети:</strong> Квантова невизначеність у спілкуванні, Теорія відносності думок, Абстракція як методологія</p>
+                    <div class="quote">
+                        "Якщо відповідь зрозуміла — питання було поставлено неправильно"
+                    </div>
+                </div>
+            </div>
+
+            <div class="teacher-card" onmouseenter="changeAllNames()" onmouseleave="restoreNames()">
+                <img src="photo-7.jpg" alt="Викладач" class="teacher-photo">
+                <div class="teacher-info">
+                    <div class="teacher-name" data-original="Новіков Владислав">Новіков Владислав</div>
+                    <div class="teacher-title">Запрошений лектор з міжнародного воздухана</div>
+                    <p><strong>Предмети:</strong> Глобальні тренди нічого, Міжкультурна абстракція, Воздухан без кордонів</p>
+                    <div class="quote">
+                        "У кожній культурі можна говорити нічого по-своєму. Це прекрасно"
+                    </div>
+                </div>
+            </div>
+
+            <div class="teacher-card" onmouseenter="changeAllNames()" onmouseleave="restoreNames()">
+                <img src="photo-8.jpg" alt="Викладач" class="teacher-photo">
+                <div class="teacher-info">
+                    <div class="teacher-name" data-original="Новіков Владислав">Новіков Владислав</div>
+                    <div class="teacher-title">Завідувач кафедри практичної невизначеності</div>
+                    <p><strong>Предмети:</strong> Лабораторні з відсутності змісту, Практикум з уникання конкретики</p>
+                    <div class="quote">
+                        "Практика без теорії — це просто практика. Практика без змісту — це мистецтво"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Життя академії</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px; opacity: 0.9;">
+                Моменти, які визначають наш шлях до досконалого воздухана
+            </p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="photo-9.jpg" alt="Момент 1" class="gallery-photo">
+                    <div class="gallery-caption">Глибокі роздуми</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo-10.jpg" alt="Момент 2" class="gallery-photo">
+                    <div class="gallery-caption">Філософські пошуки</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Вступ</h2>
+            <h3>Вимоги до вступників:</h3>
+            <ul class="requirements">
+                <li><span class="emoji">✨</span> Впевненість без підстав (обов'язково)</li>
+                <li><span class="emoji">🚫</span> Неприйняття конкретики (критично важливо)</li>
+                <li><span class="emoji">🎭</span> Вміння говорити багато слів підряд</li>
+                <li><span class="emoji">💭</span> Здатність не відповідати на прямі питання</li>
+                <li><span class="emoji">🌟</span> Любов до абстрактних понять</li>
+            </ul>
+
+            <h3 style="margin-top: 40px;">Вступний екзамен:</h3>
+            <div style="background: rgba(255, 215, 0, 0.1); padding: 30px; border-radius: 15px; margin-top: 20px;">
+                <p style="font-size: 1.3em; text-align: center; font-weight: bold;">
+                    Поясніть, що таке «воздухан», не сказавши нічого конкретного
+                </p>
+                <p style="text-align: center; margin-top: 20px; font-style: italic; opacity: 0.8;">
+                    (Правильна відповідь: будь-яка відповідь, якщо вона звучить впевнено)
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="alert('Вітаємо! Ви зараховані. Коли почнеться навчання? Це питання без відповіді.')">
+                    Подати документи
+                </button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Генератор воздухана</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                Не знаєш, що сказати? Натисни кнопку, і ми згенеруємо за тебе розумну думку™
+            </p>
+            <div style="text-align: center;">
+                <button class="btn" onclick="generateVozduhan()">
+                    <span class="emoji">✨</span> Згенерувати розумну думку <span class="emoji">✨</span>
+                </button>
+            </div>
+            <div class="generator-output" id="output">
+                Тут з'явиться твоя нова розумна думка...
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.3em; margin-bottom: 15px; font-weight: bold;">
+                Якщо вам нічого не зрозуміло — навчання подіяло <span class="emoji">✅</span>
+            </p>
+            <p style="opacity: 0.8; margin-top: 20px;">
+                © 2024 Новіков Владислав Академі™
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.7;">
+                Всі права захищені. Всі обов'язки — ні.
+            </p>
+            <p style="margin-top: 15px; font-style: italic; opacity: 0.6;">
+                "Знання — це вантаж. Воздухан — це свобода"
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function generateVozduhan() {
+            const starts = [
+                "Якщо розглядати це питання з точки зору багатовимірності,",
+                "У контексті сучасних парадигм складно не помітити,",
+                "З іншого боку, враховуючи філософську глибину,",
+                "Досліджуючи цей феномен через призму екзистенціалізму,",
+                "На перетині теорії та практики виникає думка,",
+                "Якщо абстрагуватися від конкретики,",
+                "У світлі постмодерністських тенденцій стає очевидним,",
+                "Синтезуючи різні підходи, можна дійти висновку,",
+                "З позиції холістичного бачення проблеми,",
+                "Аналізуючи це крізь концептуальну матрицю,"
+            ];
+
+            const middles = [
+                "що сутність воздухана полягає не в змісті, а в формі вираження",
+                "що справжня мудрість приходить через відсутність конкретних відповідей",
+                "що багатозначність — це не слабкість, а інструмент глибокого мислення",
+                "що відповідь на питання часто важливіша за саме питання, якщо вона звучить вагомо",
+                "що невизначеність — це найвища форма визначеності",
+                "що те, чого ми не розуміємо, має найбільшу цінність",
+                "що справжня глибина думки не потребує конкретних формулювань",
+                "що абстрактність — це вища форма інтелектуальної свободи",
+                "що складність викладу компенсує простоту ідеї",
+                "що кількість слів обернено пропорційна кількості змісту"
+            ];
+
+            const ends = [
+                "Саме це і відрізняє поверхневе від глибинного.",
+                "І в цьому криється справжня сутність розуміння.",
+                "Тому варто розглядати це питання ширше.",
+                "А отже, ми маємо справу з багатошаровим явищем.",
+                "Це, безумовно, відкриває нові горизонти осмислення.",
+                "І саме тут починається справжня філософія.",
+                "Звідси випливає висновок про відносність істини.",
+                "Таким чином, ми наближаємося до розуміння сутності.",
+                "У цьому контексті все набуває нового значення.",
+                "І це лише підтверджує багатогранність питання."
+            ];
+
+            const start = starts[Math.floor(Math.random() * starts.length)];
+            const middle = middles[Math.floor(Math.random() * middles.length)];
+            const end = ends[Math.floor(Math.random() * ends.length)];
+
+            const output = document.getElementById('output');
+            output.style.opacity = '0';
+            
+            setTimeout(() => {
+                output.innerHTML = `${start} ${middle}. ${end}`;
+                output.style.transition = 'opacity 0.5s';
+                output.style.opacity = '1';
+            }, 200);
+        }
+
+        function changeAllNames() {
+            const names = document.querySelectorAll('.teacher-name');
+            names.forEach(name => {
+                name.textContent = 'Новіков Владислав';
+                name.style.color = '#ffd700';
+                name.classList.add('blink');
+            });
+        }
+
+        function restoreNames() {
+            const names = document.querySelectorAll('.teacher-name');
+            names.forEach(name => {
+                name.textContent = name.dataset.original;
+                name.classList.remove('blink');
+            });
+        }
+
+        // Пасхалка: подвійний клік по заголовку
+        document.querySelector('h1').addEventListener('dblclick', function() {
+            alert('Вітаємо! Ви знайшли секретну пасхалку. Тепер ви офіційно майстер воздухана 10-го рівня.');
+        });
+
+        // Генеруємо першу думку при завантаженні
+        window.addEventListener('load', function() {
+            setTimeout(generateVozduhan, 1000);
+        });
+    </script>
+</body>
+</html>
